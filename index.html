@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA MART | Online Shopping</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#090d1b;
+  color:white;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  background:#10172a;
+  border-bottom:1px solid #292e49;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:bold;
+  color:#a987ff;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#a987ff;
+}
+
+.hero{
+  padding:90px 7%;
+  text-align:center;
+  background:linear-gradient(135deg,#171c39,#24154b,#10172a);
+}
+
+.hero .tag{
+  color:#b69aff;
+  letter-spacing:4px;
+  font-size:12px;
+}
+
+.hero h1{
+  font-size:clamp(40px,8vw,75px);
+  margin:22px 0;
+}
+
+.hero h1 span{
+  color:#a987ff;
+}
+
+.hero p{
+  color:#c4c5d6;
+  line-height:1.7;
+}
+
+.search{
+  display:flex;
+  max-width:500px;
+  margin:30px auto 0;
+  background:white;
+  border-radius:30px;
+  overflow:hidden;
+}
+
+.search input{
+  flex:1;
+  min-width:0;
+  padding:15px 20px;
+  border:0;
+  outline:none;
+  font-size:14px;
+}
+
+.search button{
+  border:0;
+  background:#8c61e8;
+  color:white;
+  padding:0 22px;
+  cursor:pointer;
+}
+
+section{
+  padding:65px 7%;
+}
+
+.heading{
+  font-size:28px;
+  margin-bottom:28px;
+}
+
+.heading span{
+  color:#a987ff;
+}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:18px;
+}
+
+.category{
+  background:#151c32;
+  border:1px solid #303957;
+  border-radius:15px;
+  padding:25px 12px;
+  text-align:center;
+  transition:.3s;
+}
+
+.category:hover{
+  transform:translateY(-7px);
+  border-color:#a987ff;
+  box-shadow:0 0 20px #8c61e833;
+}
+
+.category .emoji{
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.category h3{
+  font-size:15px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.product{
+  background:#151c32;
+  border:1px solid #303957;
+  border-radius:17px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.product:hover{
+  transform:translateY(-7px);
+  border-color:#a987ff;
+}
+
+.product-image{
+  height:155px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  background:linear-gradient(135deg,#27204a,#172746);
+}
+
+.product-info{
+  padding:20px;
+}
+
+.product-info h3{
+  margin-bottom:10px;
+}
+
+.price{
+  color:#b69aff;
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.product button{
+  width:100%;
+  padding:11px;
+  border:0;
+  border-radius:9px;
+  background:#8056d6;
+  color:white;
+  cursor:pointer;
+}
+
+.product button:hover{
+  background:#a987ff;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  background:#10172a;
+  color:#999;
+  border-top:1px solid #292e49;
+}
+
+@media(max-width:600px){
+  nav{
+    padding:16px 4%;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  nav a{
+    margin-left:8px;
+    font-size:12px;
+  }
+
+  .hero{
+    padding:75px 5%;
+  }
+
+  section{
+    padding:50px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">✦ NOVA MART</div>
+
+  <div>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+
+  <div class="tag">WELCOME TO NOVA MART</div>
+
+  <h1>Shop Your <span>World.</span></h1>
+
+  <p>
+    Discover amazing products, explore categories
+    and experience a new way of shopping.
+  </p>
+
+  <div class="search">
+    <input type="text" id="searchInput"
+    placeholder="Search products...">
+    <button onclick="searchProducts()">Search</button>
+  </div>
+
+</header>
+
+<section id="categories">
+
+  <h2 class="heading">Explore <span>Categories</span></h2>
+
+  <div class="categories">
+
+    <div class="category">
+      <div class="emoji">👕</div>
+      <h3>Fashion</h3>
+    </div>
+
+    <div class="category">
+      <div class="emoji">📱</div>
+      <h3>Electronics</h3>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🥦</div>
+      <h3>Grocery</h3>
+    </div>
+
+    <div class="category">
+      <div class="emoji">👟</div>
+      <h3>Footwear</h3>
+    </div>
+
+    <div class="category">
+      <div class="emoji">⌚</div>
+      <h3>Accessories</h3>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="products">
+
+  <h2 class="heading">Featured <span>Products</span></h2>
+
+  <div class="products" id="productList">
+
+    <div class="product">
+      <div class="product-image">👟</div>
+      <div class="product-info">
+        <h3>Classic Sneakers</h3>
+        <p>Comfortable everyday footwear.</p>
+        <div class="price">₹1,499</div>
+        <button onclick="alert('Product details coming soon!')">View Product</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">🎧</div>
+      <div class="product-info">
+        <h3>Wireless Headphones</h3>
+        <p>Enjoy your favourite music.</p>
+        <div class="price">₹1,999</div>
+        <button onclick="alert('Product details coming soon!')">View Product</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">⌚</div>
+      <div class="product-info">
+        <h3>Smart Watch</h3>
+        <p>A stylish everyday companion.</p>
+        <div class="price">₹2,499</div>
+        <button onclick="alert('Product details coming soon!')">View Product</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="product-image">🎒</div>
+      <div class="product-info">
+        <h3>Travel Backpack</h3>
+        <p>Space for your everyday essentials.</p>
+        <div class="price">₹999</div>
+        <button onclick="alert('Product details coming soon!')">View Product</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 NOVA MART | Built with creativity ✦
+</footer>
+
+<script>
+function searchProducts(){
+
+  let input = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  let products = document
+    .querySelectorAll(".product");
+
+  products.forEach(product=>{
+
+    let name = product
+      .querySelector("h3")
+      .textContent.toLowerCase();
+
+    product.style.display =
+      name.includes(input) ? "block" : "none";
+
+  });
+
+  document.getElementById("products")
+    .scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
